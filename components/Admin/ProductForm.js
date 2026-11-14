@@ -465,6 +465,14 @@ export default function ProductForm({ onSuccess, editingProduct = null }) {
               required
             >
               <option value=''>Selecione uma categoria</option>
+              {/* Categoria atual do produto que já não está na lista do fornecedor
+                  (renomeada/apagada): mantém-se selecionável para não se perder */}
+              {formData.categoria &&
+                !(selectedFornecedor.categorias || []).includes(formData.categoria) && (
+                  <option value={formData.categoria}>
+                    {formData.categoria} (fora da lista do fornecedor)
+                  </option>
+                )}
               {selectedFornecedor.categorias?.map(cat => (
                 <option key={cat} value={cat}>
                   {cat}

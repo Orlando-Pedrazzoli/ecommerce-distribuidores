@@ -27,7 +27,7 @@ async function handler(req, res) {
         return res.status(200).json(ativos);
       }
 
-      const [fornecedores, produtosPorForn, pedidosPorForn] = await Promise.all([
+      const [fornecedores, produtosPorForn, pedidosPorForn, categoriasPorForn] = await Promise.all([
         Fornecedor.find({}).sort({ ativo: -1, ordem: 1, nome: 1 }).lean(),
         Produto.aggregate([
           {
@@ -49,7 +49,24 @@ async function handler(req, res) {
             },
           },
         ]),
+        // Categorias realmente usadas pelos produtos ativos (para detetar
+        // produtos com categoria fora da lista do fornecedor)
+        Produto.aggregate([
+          { $match: { ativo: true } },
+          {
+            $group: {
+              _id: { f: '$fornecedorId', c: { $trim: { input: '$categoria' } } },
+              total: { $sum: 1 },
+            },
+          },
+        ]),
       ]);
+
+      const mapaCategorias = {};
+      for (const c of categoriasPorForn) {
+        const k = String(c._id.f);
+        (mapaCategorias[k] = mapaCategorias[k] || []).push({ nome: c._id.c, total: c.total });
+      }
 
       const mapaProdutos = Object.fromEntries(produtosPorForn.map(p => [String(p._id), p]));
       const mapaPedidos = Object.fromEntries(pedidosPorForn.map(p => [String(p._id), p]));
@@ -57,8 +74,12 @@ async function handler(req, res) {
       const lista = fornecedores.map(f => {
         const p = mapaProdutos[String(f._id)] || { total: 0, ativos: 0 };
         const d = mapaPedidos[String(f._id)] || { total: 0, pendentes: 0, valor: 0, ultimo: null };
+        const cadastradas = new Set((f.categorias || []).map(c => String(c).trim().toLowerCase()));
+        const emUso = mapaCategorias[String(f._id)] || [];
         return {
           ...f,
+          categoriasEmUso: emUso,
+          categoriasForaDaLista: emUso.filter(c => c.nome && !cadastradas.has(c.nome.toLowerCase())),
           stats: {
             produtos: p.total,
             produtosAtivos: p.ativos,

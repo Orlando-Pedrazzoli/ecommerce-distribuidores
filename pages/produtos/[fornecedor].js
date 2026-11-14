@@ -11,6 +11,8 @@ export default function ProdutosFornecedor() {
   const { fornecedor } = router.query;
   const [produtos, setProdutos] = useState([]);
   const [categorias, setCategorias] = useState([]);
+  const [contagens, setContagens] = useState({});
+  const [totalGeral, setTotalGeral] = useState(0);
   const [categoriaFiltro, setCategoriaFiltro] = useState('Todas');
   const [loading, setLoading] = useState(true);
   const [fornecedorInfo, setFornecedorInfo] = useState(null);
@@ -92,7 +94,9 @@ export default function ProdutosFornecedor() {
 
   const buscarProdutos = async () => {
     try {
-      setLoading(true);
+      // Spinner de página inteira só no primeiro carregamento; ao trocar de
+      // categoria mantém o layout (melhor no telemóvel)
+      if (!fornecedorInfo) setLoading(true);
 
       const params = new URLSearchParams();
       if (categoriaFiltro !== 'Todas') {
@@ -107,9 +111,17 @@ export default function ProdutosFornecedor() {
 
       const data = await response.json();
 
+      const cats = data.categorias || [];
       setProdutos(data.produtos || []);
-      setCategorias(data.categorias || []);
+      setCategorias(cats);
+      setContagens(data.contagemCategorias || {});
+      setTotalGeral(data.totalGeral ?? (data.produtos || []).length);
       setFornecedorInfo(data.fornecedor);
+
+      // A categoria selecionada deixou de existir (renomeada ou sem produtos)
+      if (categoriaFiltro !== 'Todas' && !cats.includes(categoriaFiltro)) {
+        setCategoriaFiltro('Todas');
+      }
     } catch (error) {
       console.error('Erro ao buscar produtos:', error);
       setProdutos([]);
@@ -154,6 +166,14 @@ export default function ProdutosFornecedor() {
   // Organizar categorias
   const { grupos, individuais } = agruparCategorias(categorias);
 
+  // Nome da categoria + nº de produtos
+  const Rotulo = ({ nome, total = contagens[nome] }) => (
+    <span className='flex items-center justify-between gap-2'>
+      <span className='truncate'>{nome}</span>
+      {total ? <span className='shrink-0 text-[11px] opacity-70'>{total}</span> : null}
+    </span>
+  );
+
   // Componente de Categoria Individual
   const CategoriaButton = ({ categoria, onClick, isSelected, className = '' }) => (
     <button
@@ -164,7 +184,7 @@ export default function ProdutosFornecedor() {
           : 'hover:bg-gray-100 text-gray-700'
       } ${className}`}
     >
-      {categoria}
+      <Rotulo nome={categoria} />
     </button>
   );
 
@@ -230,7 +250,7 @@ export default function ProdutosFornecedor() {
                     : 'hover:bg-gray-100 text-gray-600'
                 }`}
               >
-                {cat}
+                <Rotulo nome={cat} />
               </button>
             ))}
           </div>
@@ -328,7 +348,7 @@ export default function ProdutosFornecedor() {
                       : 'bg-gray-100 hover:bg-gray-200 text-gray-700'
                   }`}
                 >
-                  Todas as Categorias
+                  <Rotulo nome='Todas as Categorias' total={totalGeral} />
                 </button>
 
                 {/* Grupos de Categorias */}
@@ -357,7 +377,7 @@ export default function ProdutosFornecedor() {
                         : 'bg-gray-100 hover:bg-gray-200 text-gray-700'
                     }`}
                   >
-                    {categoria}
+                    <Rotulo nome={categoria} />
                   </button>
                 ))}
               </div>
@@ -392,7 +412,7 @@ export default function ProdutosFornecedor() {
                     : 'hover:bg-gray-100 text-gray-700'
                 }`}
               >
-                Todas as Categorias
+                <Rotulo nome='Todas as Categorias' total={totalGeral} />
               </button>
 
               {/* Grupos de Categorias (Accordion) */}
@@ -418,7 +438,7 @@ export default function ProdutosFornecedor() {
                       : 'hover:bg-gray-100 text-gray-700'
                   }`}
                 >
-                  {categoria}
+                  <Rotulo nome={categoria} />
                 </button>
               ))}
             </div>
@@ -431,7 +451,7 @@ export default function ProdutosFornecedor() {
                   <strong>Código:</strong> {fornecedorInfo.codigo}
                 </p>
                 <p>
-                  <strong>Produtos:</strong> {produtos.length}
+                  <strong>Produtos:</strong> {totalGeral}
                 </p>
                 <p>
                   <strong>Categorias:</strong> {categorias.length}

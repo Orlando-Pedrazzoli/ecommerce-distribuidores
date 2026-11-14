@@ -183,10 +183,17 @@ export default function AdminFornecedores() {
   const setPix = (campo, valor) =>
     setForm(prev => ({ ...prev, pix: { ...prev.pix, [campo]: valor } }));
 
+  // Só quebra de linha separa categorias: a vírgula faz parte de nomes como
+  // "Leash Infinity 5 x 5,5mm"
   const categoriasLista = form.categorias
-    .split(/[\n,]/)
+    .split('\n')
     .map(s => s.trim())
     .filter(Boolean);
+
+  // Categorias usadas por produtos ativos que não estão na lista atual do form
+  const foraDaLista = (modal?.dados?.categoriasEmUso || []).filter(
+    c => c.nome && !categoriasLista.some(x => x.toLowerCase() === c.nome.toLowerCase()),
+  );
 
   const salvar = async e => {
     e?.preventDefault();
@@ -660,7 +667,7 @@ export default function AdminFornecedores() {
               <>
                 <Campo
                   label='Categorias de produtos'
-                  dica='Uma por linha (ou separadas por vírgula). São as categorias disponíveis ao cadastrar produtos deste fornecedor.'
+                  dica='Uma por linha (a vírgula pode fazer parte do nome, ex.: 5,5mm). São as categorias disponíveis ao cadastrar produtos. No portal, o distribuidor só vê as categorias que têm produtos ativos.'
                 >
                   <Textarea
                     rows={8}
@@ -670,6 +677,38 @@ export default function AdminFornecedores() {
                     className='font-mono text-xs'
                   />
                 </Campo>
+
+                {foraDaLista.length > 0 && (
+                  <div className='rounded-lg border border-amber-300 bg-amber-50 p-3 text-xs text-amber-900'>
+                    <p className='font-semibold mb-1'>
+                      Há produtos com categorias que não estão nesta lista
+                    </p>
+                    <p className='mb-2'>
+                      Continuam visíveis para o distribuidor, mas não aparecem ao editar o
+                      produto nem podem ser marcadas como isentas de royalties. Adicione-as
+                      à lista (e apague nomes antigos/partidos que já não usa).
+                    </p>
+                    <ul className='mb-2 space-y-0.5'>
+                      {foraDaLista.map(c => (
+                        <li key={c.nome}>
+                          • <strong>{c.nome}</strong> — {c.total} produto(s)
+                        </li>
+                      ))}
+                    </ul>
+                    <button
+                      type='button'
+                      onClick={() =>
+                        set(
+                          'categorias',
+                          [...categoriasLista, ...foraDaLista.map(c => c.nome)].join('\n'),
+                        )
+                      }
+                      className='px-3 py-1.5 rounded-md bg-amber-600 text-white font-medium hover:bg-amber-700'
+                    >
+                      Adicionar à lista
+                    </button>
+                  </div>
+                )}
 
                 <div>
                   <p className='text-xs font-semibold text-gray-600 mb-1'>
@@ -912,6 +951,11 @@ function CartaoFornecedor({ f, ocupado, onEditar, onToggleAtivo, onApagar, onVer
               {f.ativo ? <Badge cor='green'>Ativo</Badge> : <Badge cor='gray'>Inativo</Badge>}
               {f.ativo && semProdutos && <Badge cor='orange'>Sem produtos ativos</Badge>}
               {f.ativo && semPix(f) && <Badge cor='red'>Sem chave Pix</Badge>}
+              {(f.categoriasForaDaLista || []).length > 0 && (
+                <Badge cor='orange'>
+                  {f.categoriasForaDaLista.length} categoria(s) fora da lista
+                </Badge>
+              )}
               {(f.percentualSinal ?? 40) > 0 && !semPix(f) && (
                 <Badge cor='purple'>Sinal {f.percentualSinal ?? 40}%</Badge>
               )}
