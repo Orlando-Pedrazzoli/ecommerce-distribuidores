@@ -221,15 +221,18 @@ export default function Login() {
         />
       </Head>
 
-      <AuthFrame>
-          <div className='text-center mb-8'>
-            <h2 className='text-xl font-semibold text-gray-600'>
-              {etapa === 'senha' ? 'Acesso para Distribuidores' : 'Verificação em duas etapas'}
+      <AuthFrame vidro>
+          <div className='mb-7'>
+            <p className='text-[11px] font-medium uppercase tracking-[0.18em] text-white/50'>
+              {etapa === 'senha' ? 'Acesso' : 'Verificação'}
+            </p>
+            <h2 className='mt-1 text-2xl font-medium tracking-tight text-white'>
+              {etapa === 'senha' ? 'Entrar no portal' : 'Código do email'}
             </h2>
           </div>
 
           {error && (
-            <div className='bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg mb-6 flex items-start gap-2 text-sm'>
+            <div className='mb-6 flex items-start gap-2 rounded-2xl border border-red-300/30 bg-red-500/15 px-4 py-3 text-sm text-red-50'>
               <svg className='w-5 h-5 flex-shrink-0' fill='currentColor' viewBox='0 0 20 20'>
                 <path
                   fillRule='evenodd'
@@ -242,7 +245,7 @@ export default function Login() {
           )}
 
           {info && (
-            <div className='bg-green-50 border border-green-200 text-green-800 px-4 py-3 rounded-lg mb-6 text-sm'>
+            <div className='mb-6 rounded-2xl border border-emerald-300/25 bg-emerald-500/15 px-4 py-3 text-sm text-emerald-50'>
               {info}
             </div>
           )}
@@ -251,7 +254,7 @@ export default function Login() {
           {etapa === 'senha' && (
             <form onSubmit={handleSubmitSenha} className='space-y-6'>
               <div>
-                <label htmlFor='username' className='block text-gray-700 text-sm font-semibold mb-2'>
+                <label htmlFor='username' className='mb-2 block text-sm font-medium text-white/80'>
                   Usuário ou email
                 </label>
                 <input
@@ -261,7 +264,7 @@ export default function Login() {
                   autoCapitalize='none'
                   autoCorrect='off'
                   spellCheck={false}
-                  className='w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200'
+                  className='w-full rounded-2xl border border-white/20 bg-white/10 px-4 py-3 text-white outline-none transition placeholder:text-white/35 focus:border-white/45 focus:ring-2 focus:ring-white/20'
                   value={formData.username}
                   onChange={e => setFormData({ ...formData, username: e.target.value })}
                   placeholder='seu.usuario ou email@exemplo.com'
@@ -271,12 +274,12 @@ export default function Login() {
 
               <div>
                 <div className='flex items-center justify-between mb-2'>
-                  <label htmlFor='password' className='block text-gray-700 text-sm font-semibold'>
+                  <label htmlFor='password' className='block text-sm font-medium text-white/80'>
                     Senha
                   </label>
                   <Link
                     href='/esqueci-senha'
-                    className='text-sm text-blue-600 hover:text-blue-800 hover:underline'
+                    className='text-sm text-white/70 underline-offset-2 hover:text-white hover:underline'
                   >
                     Esqueci minha senha
                   </Link>
@@ -286,7 +289,7 @@ export default function Login() {
                     id='password'
                     type={mostrarSenha ? 'text' : 'password'}
                     autoComplete='current-password'
-                    className='w-full px-4 py-3 pr-12 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200'
+                    className='w-full rounded-2xl border border-white/20 bg-white/10 px-4 py-3 pr-12 text-white outline-none transition placeholder:text-white/35 focus:border-white/45 focus:ring-2 focus:ring-white/20'
                     value={formData.password}
                     onChange={e => setFormData({ ...formData, password: e.target.value })}
                     placeholder='Digite sua senha'
@@ -295,7 +298,7 @@ export default function Login() {
                   <button
                     type='button'
                     onClick={() => setMostrarSenha(s => !s)}
-                    className='absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600'
+                    className='absolute right-3 top-1/2 -translate-y-1/2 text-white/45 hover:text-white'
                     aria-label={mostrarSenha ? 'Ocultar senha' : 'Mostrar senha'}
                     tabIndex={-1}
                   >
@@ -316,11 +319,11 @@ export default function Login() {
               <button
                 type='submit'
                 disabled={loading}
-                className='w-full bg-gradient-to-r from-blue-600 to-blue-700 text-white py-3 px-6 rounded-lg hover:from-blue-700 hover:to-blue-800 transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center font-semibold shadow-lg'
+                className='flex w-full items-center justify-center rounded-2xl bg-white py-3 px-6 font-semibold text-[#12161c] transition hover:bg-white/90 disabled:cursor-not-allowed disabled:opacity-50'
               >
                 {loading ? (
                   <>
-                    <div className='animate-spin rounded-full h-5 w-5 border-b-2 border-white mr-2'></div>
+                    <div className='mr-2 h-5 w-5 animate-spin rounded-full border-b-2 border-[#12161c]'></div>
                     Verificando...
                   </>
                 ) : (
@@ -338,15 +341,15 @@ export default function Login() {
           {/* ═══════════ PASSO 2: OTP ═══════════ */}
           {etapa === 'otp' && (
             <form onSubmit={handleSubmitOtp} className='space-y-6'>
-              <div className='text-center text-sm text-gray-600'>
-                <div className='mx-auto mb-3 w-12 h-12 rounded-full bg-blue-50 flex items-center justify-center'>
-                  <svg className='w-6 h-6 text-blue-600' fill='none' stroke='currentColor' viewBox='0 0 24 24'>
+              <div className='text-center text-sm text-white/70'>
+                <div className='mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-white/10'>
+                  <svg className='h-6 w-6 text-white' fill='none' stroke='currentColor' viewBox='0 0 24 24'>
                     <path strokeLinecap='round' strokeLinejoin='round' strokeWidth={2} d='M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z' />
                   </svg>
                 </div>
                 Enviamos um código de 6 dígitos para
-                <div className='font-semibold text-gray-800 mt-1'>{emailMascarado || 'seu email'}</div>
-                <div className='text-xs text-gray-400 mt-1'>O código expira em 10 minutos.</div>
+                <div className='mt-1 font-semibold text-white'>{emailMascarado || 'seu email'}</div>
+                <div className='mt-1 text-xs text-white/45'>O código expira em 10 minutos.</div>
               </div>
 
               <div className='flex justify-center gap-2' onPaste={e => {
@@ -365,22 +368,22 @@ export default function Login() {
                     onChange={e => handleDigito(i, e.target.value)}
                     onKeyDown={e => handleKeyDown(i, e)}
                     disabled={loading}
-                    className='w-11 h-14 text-center text-2xl font-bold border-2 border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent disabled:bg-gray-100'
+                    className='h-14 w-11 rounded-xl border border-white/25 bg-white/10 text-center text-2xl font-semibold text-white outline-none focus:border-white/50 focus:ring-2 focus:ring-white/20 disabled:opacity-40'
                     aria-label={`Dígito ${i + 1}`}
                   />
                 ))}
               </div>
 
-              <label className='flex items-start gap-3 text-sm text-gray-600 cursor-pointer'>
+              <label className='flex cursor-pointer items-start gap-3 text-sm text-white/75'>
                 <input
                   type='checkbox'
                   checked={lembrarDispositivo}
                   onChange={e => setLembrarDispositivo(e.target.checked)}
-                  className='mt-0.5 h-4 w-4 rounded border-gray-300 text-blue-600 focus:ring-blue-500'
+                  className='mt-0.5 h-4 w-4 rounded border-white/30 bg-white/10 text-white focus:ring-white/30'
                 />
                 <span>
                   Confiar neste dispositivo por 30 dias
-                  <span className='block text-xs text-gray-400'>
+                  <span className='block text-xs text-white/45'>
                     Não marque em computadores compartilhados.
                   </span>
                 </span>
@@ -389,11 +392,11 @@ export default function Login() {
               <button
                 type='submit'
                 disabled={loading || codigo.length !== OTP_LENGTH}
-                className='w-full bg-gradient-to-r from-blue-600 to-blue-700 text-white py-3 px-6 rounded-lg hover:from-blue-700 hover:to-blue-800 transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center font-semibold shadow-lg'
+                className='flex w-full items-center justify-center rounded-2xl bg-white py-3 px-6 font-semibold text-[#12161c] transition hover:bg-white/90 disabled:cursor-not-allowed disabled:opacity-50'
               >
                 {loading ? (
                   <>
-                    <div className='animate-spin rounded-full h-5 w-5 border-b-2 border-white mr-2'></div>
+                    <div className='mr-2 h-5 w-5 animate-spin rounded-full border-b-2 border-[#12161c]'></div>
                     Verificando...
                   </>
                 ) : (
@@ -405,7 +408,7 @@ export default function Login() {
                 <button
                   type='button'
                   onClick={voltarParaSenha}
-                  className='text-gray-500 hover:text-gray-700 hover:underline'
+                  className='text-white/60 hover:text-white hover:underline'
                 >
                   ← Voltar
                 </button>
@@ -413,7 +416,7 @@ export default function Login() {
                   type='button'
                   onClick={reenviarCodigo}
                   disabled={reenvioEm > 0 || loading}
-                  className='text-blue-600 hover:text-blue-800 hover:underline disabled:text-gray-400 disabled:no-underline disabled:cursor-not-allowed'
+                  className='text-white/80 underline-offset-2 hover:underline disabled:cursor-not-allowed disabled:text-white/35 disabled:no-underline'
                 >
                   {reenvioEm > 0 ? `Reenviar código (${reenvioEm}s)` : 'Reenviar código'}
                 </button>
@@ -422,16 +425,11 @@ export default function Login() {
           )}
 
           {/* Informações de suporte */}
-          <div className='mt-8 p-4 bg-gray-50 rounded-lg'>
-            <div className='text-center'>
-              <h4 className='text-sm font-semibold text-gray-700 mb-2'>Precisa de ajuda?</h4>
-              <p className='text-xs text-gray-600'>
-                {etapa === 'senha'
-                  ? 'Entre em contato com o administrador do sistema para obter suas credenciais de acesso.'
-                  : 'Não recebeu o email? Verifique a pasta de spam ou aguarde para reenviar o código.'}
-              </p>
-            </div>
-          </div>
+          <p className='mt-6 text-center text-xs leading-relaxed text-white/45'>
+            {etapa === 'senha'
+              ? 'Sem acesso? Fale com o administrador para receber as credenciais.'
+              : 'Não recebeu o email? Verifique o spam ou aguarde para reenviar o código.'}
+          </p>
       </AuthFrame>
     </>
   );
