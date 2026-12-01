@@ -108,6 +108,7 @@ export default function SmokeCanvas() {
 
     const onMove = e => {
       const b = canvas.getBoundingClientRect();
+      if (!b.width || !b.height) return;
       mouse.tx = (e.clientX - b.left) / b.width;
       mouse.ty = 1 - (e.clientY - b.top) / b.height;
     };
@@ -120,14 +121,14 @@ export default function SmokeCanvas() {
       draw();
     });
     ro.observe(canvas);
-    canvas.addEventListener('pointermove', onMove);
+    window.addEventListener('pointermove', onMove);
     reduce.addEventListener('change', play);
     play();
 
     return () => {
       cancelAnimationFrame(raf);
       ro.disconnect();
-      canvas.removeEventListener('pointermove', onMove);
+      window.removeEventListener('pointermove', onMove);
       reduce.removeEventListener('change', play);
     };
   }, []);
