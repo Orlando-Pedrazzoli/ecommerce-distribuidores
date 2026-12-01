@@ -4,8 +4,8 @@
 import { useState, useEffect, useRef } from 'react';
 import { useRouter } from 'next/router';
 import Head from 'next/head';
-import Image from 'next/image';
 import Link from 'next/link';
+import AuthFrame from '../components/AuthFrame';
 
 const OTP_LENGTH = 6;
 
@@ -221,19 +221,8 @@ export default function Login() {
         />
       </Head>
 
-      <div className='min-h-screen bg-gradient-to-br from-gray-900 to-gray-700 flex items-center justify-center p-4'>
-        <div className='bg-white p-8 rounded-xl shadow-2xl w-full max-w-md'>
+      <AuthFrame>
           <div className='text-center mb-8'>
-            <div className='flex justify-center mb-4'>
-              <Image
-                src='/logo-dark.png'
-                alt='Elite Surfing Logo'
-                width={240}
-                height={60}
-                className='h-12 w-auto object-contain'
-                priority
-              />
-            </div>
             <h2 className='text-xl font-semibold text-gray-600'>
               {etapa === 'senha' ? 'Acesso para Distribuidores' : 'Verificação em duas etapas'}
             </h2>
@@ -443,8 +432,7 @@ export default function Login() {
               </p>
             </div>
           </div>
-        </div>
-      </div>
+      </AuthFrame>
     </>
   );
 }
