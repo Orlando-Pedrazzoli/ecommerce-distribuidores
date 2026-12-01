@@ -1,9 +1,8 @@
 // components/AuthShell.js - LAYOUT DAS PÁGINAS DE AUTENTICAÇÃO
-// ===================================
-// Fundo escuro + cartão branco + logo, igual à tela de login.
+// Fundo com fumaça ao vivo + cartão claro para o formulário.
 
 import Head from 'next/head';
-import Image from 'next/image';
+import AuthFrame from './AuthFrame';
 
 export default function AuthShell({ titulo, subtitulo, children }) {
   return (
@@ -12,25 +11,13 @@ export default function AuthShell({ titulo, subtitulo, children }) {
         <title>{titulo} - Elite Surfing</title>
       </Head>
 
-      <div className='min-h-screen bg-gradient-to-br from-gray-900 to-gray-700 flex items-center justify-center p-4'>
-        <div className='bg-white p-8 rounded-xl shadow-2xl w-full max-w-md'>
-          <div className='text-center mb-8'>
-            <div className='flex justify-center mb-4'>
-              <Image
-                src='/logo-dark.png'
-                alt='Elite Surfing Logo'
-                width={240}
-                height={60}
-                className='h-12 w-auto object-contain'
-                priority
-              />
-            </div>
-            <h2 className='text-xl font-semibold text-gray-700'>{titulo}</h2>
-            {subtitulo && <p className='text-sm text-gray-500 mt-2'>{subtitulo}</p>}
-          </div>
-          {children}
+      <AuthFrame>
+        <div className='text-center mb-8'>
+          <h2 className='text-xl font-semibold text-gray-700'>{titulo}</h2>
+          {subtitulo && <p className='text-sm text-gray-500 mt-2'>{subtitulo}</p>}
         </div>
-      </div>
+        {children}
+      </AuthFrame>
     </>
   );
 }
