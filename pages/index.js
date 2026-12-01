@@ -222,7 +222,7 @@ export default function Login() {
       </Head>
 
       <AuthFrame vidro>
-          <div className='mb-7'>
+          <div className='mb-6 text-center sm:mb-7'>
             <p className='text-[11px] font-medium uppercase tracking-[0.18em] text-white/50'>
               {etapa === 'senha' ? 'Acesso' : 'Verificação'}
             </p>
@@ -252,7 +252,7 @@ export default function Login() {
 
           {/* ═══════════ PASSO 1: SENHA ═══════════ */}
           {etapa === 'senha' && (
-            <form onSubmit={handleSubmitSenha} className='space-y-6'>
+            <form onSubmit={handleSubmitSenha} className='space-y-5'>
               <div>
                 <label htmlFor='username' className='mb-2 block text-sm font-medium text-white/80'>
                   Usuário ou email
@@ -264,7 +264,7 @@ export default function Login() {
                   autoCapitalize='none'
                   autoCorrect='off'
                   spellCheck={false}
-                  className='w-full rounded-2xl border border-white/20 bg-white/10 px-4 py-3 text-white outline-none transition placeholder:text-white/35 focus:border-white/45 focus:ring-2 focus:ring-white/20'
+                  className='w-full rounded-2xl border border-white/20 bg-white/10 px-4 py-3 text-base text-white outline-none transition placeholder:text-white/35 focus:border-white/45 focus:ring-2 focus:ring-white/20'
                   value={formData.username}
                   onChange={e => setFormData({ ...formData, username: e.target.value })}
                   placeholder='seu.usuario ou email@exemplo.com'
@@ -289,7 +289,7 @@ export default function Login() {
                     id='password'
                     type={mostrarSenha ? 'text' : 'password'}
                     autoComplete='current-password'
-                    className='w-full rounded-2xl border border-white/20 bg-white/10 px-4 py-3 pr-12 text-white outline-none transition placeholder:text-white/35 focus:border-white/45 focus:ring-2 focus:ring-white/20'
+                    className='w-full rounded-2xl border border-white/20 bg-white/10 px-4 py-3 text-base pr-12 text-white outline-none transition placeholder:text-white/35 focus:border-white/45 focus:ring-2 focus:ring-white/20'
                     value={formData.password}
                     onChange={e => setFormData({ ...formData, password: e.target.value })}
                     placeholder='Digite sua senha'
@@ -340,7 +340,7 @@ export default function Login() {
 
           {/* ═══════════ PASSO 2: OTP ═══════════ */}
           {etapa === 'otp' && (
-            <form onSubmit={handleSubmitOtp} className='space-y-6'>
+            <form onSubmit={handleSubmitOtp} className='space-y-5'>
               <div className='text-center text-sm text-white/70'>
                 <div className='mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-white/10'>
                   <svg className='h-6 w-6 text-white' fill='none' stroke='currentColor' viewBox='0 0 24 24'>
@@ -352,7 +352,7 @@ export default function Login() {
                 <div className='mt-1 text-xs text-white/45'>O código expira em 10 minutos.</div>
               </div>
 
-              <div className='flex justify-center gap-2' onPaste={e => {
+              <div className='flex justify-center gap-1.5 sm:gap-2' onPaste={e => {
                 e.preventDefault();
                 handleDigito(0, e.clipboardData.getData('text'));
               }}>
@@ -368,7 +368,7 @@ export default function Login() {
                     onChange={e => handleDigito(i, e.target.value)}
                     onKeyDown={e => handleKeyDown(i, e)}
                     disabled={loading}
-                    className='h-14 w-11 rounded-xl border border-white/25 bg-white/10 text-center text-2xl font-semibold text-white outline-none focus:border-white/50 focus:ring-2 focus:ring-white/20 disabled:opacity-40'
+                    className='h-12 w-10 shrink-0 rounded-xl border sm:h-14 sm:w-12 border-white/25 bg-white/10 text-center text-2xl font-semibold text-white outline-none focus:border-white/50 focus:ring-2 focus:ring-white/20 disabled:opacity-40'
                     aria-label={`Dígito ${i + 1}`}
                   />
                 ))}
@@ -404,7 +404,7 @@ export default function Login() {
                 )}
               </button>
 
-              <div className='flex items-center justify-between text-sm'>
+              <div className='flex items-center justify-between gap-3 text-sm'>
                 <button
                   type='button'
                   onClick={voltarParaSenha}
