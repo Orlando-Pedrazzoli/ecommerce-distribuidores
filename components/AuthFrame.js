@@ -1,7 +1,18 @@
-import Image from 'next/image';
 import SmokeCanvas from './SmokeCanvas';
 
 const FATOS = ['Fornecedores e catálogo', 'Pedidos, entregas e histórico', 'Pagamentos e pendências'];
+
+function LogoMarca({ alto }) {
+  return (
+    <img
+      src='/logo.png'
+      alt='Elite Surfing'
+      width={1396}
+      height={585}
+      style={{ height: alto, width: 'auto', maxWidth: '100%', objectFit: 'contain' }}
+    />
+  );
+}
 
 export default function AuthFrame({ children, vidro = false }) {
   const cartao = vidro
@@ -17,14 +28,7 @@ export default function AuthFrame({ children, vidro = false }) {
 
       <div className='relative grid min-h-[100dvh] lg:grid-cols-[1.12fr_0.88fr]'>
         <aside className='hidden flex-col justify-between px-12 py-12 lg:flex xl:px-16'>
-          <Image
-            src='/logo.png'
-            alt='Elite Surfing'
-            width={240}
-            height={64}
-            className='h-12 w-auto drop-shadow-[0_8px_24px_rgba(0,0,0,0.55)]'
-            priority
-          />
+          <LogoMarca alto='3.5rem' />
           <div className='max-w-md'>
             <p className='text-[11px] font-medium uppercase tracking-[0.22em] text-white/55'>
               Portal de distribuidores
@@ -50,14 +54,7 @@ export default function AuthFrame({ children, vidro = false }) {
         <main className='flex items-center justify-center px-5 py-10 sm:px-8'>
           <div className='w-full max-w-[420px]'>
             <div className='mb-6 flex flex-col items-center text-center lg:hidden'>
-              <Image
-                src='/logo.png'
-                alt='Elite Surfing'
-                width={220}
-                height={56}
-                className='h-11 w-auto drop-shadow-[0_8px_24px_rgba(0,0,0,0.55)]'
-                priority
-              />
+              <LogoMarca alto='3rem' />
               <p className='mt-4 max-w-xs text-sm leading-relaxed text-white/75'>
                 Pedidos aos fornecedores, pagamentos e o histórico da sua operação.
               </p>
